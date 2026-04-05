@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mundial 2026 - Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1a237e 0%, #000051 100%); min-height: 100vh; }
+        .card { border-radius: 15px; }
+    </style>
+</head>
+<body class="d-flex align-items-center">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow-lg p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">¡Bienvenido!</h2>
+                        <p class="text-muted">Ingresa para ver tus apuestas</p>
+                    </div>
+
+                    {% with messages = get_flashed_messages() %}
+                      {% if messages %}
+                        {% for message in messages %}
+                          <div class="alert alert-danger py-2 small text-center">{{ message }}</div>
+                        {% endfor %}
+                      {% endif %}
+                    {% endwith %}
+
+                    <form action="{{ url_for('login') }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <input type="text" name="nombre" class="form-control" placeholder="Tu nombre de usuario" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" name="contrasena" class="form-control" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Entrar</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="small">¿No tienes cuenta? <a href="{{ url_for('registro') }}">Regístrate gratis</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
