@@ -9,6 +9,38 @@ app.secret_key = 'clave_secreta_para_sesiones' # Necesario para el login
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///mundial2026.db' # Crea el archivo de base de datos
 db = SQLAlchemy(app)
 
+
+
+# ==========================================
+# 📊 MODELOS DE LA BASE DE DATOS
+# ==========================================
+
+# Tabla de Usuarios
+class Usuario(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nombre = db.Column(db.String(50), unique=True, nullable=False)
+    contrasena = db.Column(db.String(50), nullable=False)
+
+# Tabla de Partidos
+class Partido(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    equipo_local = db.Column(db.String(50), nullable=False)
+    equipo_visitante = db.Column(db.String(50), nullable=False)
+    bandera_local = db.Column(db.String(10)) # Código ISO del país (ej: 'mx')
+    bandera_visitante = db.Column(db.String(10))
+
+# Tabla de Apuestas
+class Apuesta(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    usuario_id = db.Column(db.Integer, db.ForeignKey('usuario.id'))
+    partido_id = db.Column(db.Integer, db.ForeignKey('partido.id'))
+    goles_local = db.Column(db.Integer)
+    goles_visitante = db.Column(db.Integer)
+
+# ==========================================
+# 🌍 RUTAS DE LA PÁGINA WEB
+# ==========================================
+
 # ... (Mantén tus importaciones y configuraciones igual)
 
 # --- NUEVA RUTA: Panel de Administración ---
@@ -51,35 +83,6 @@ def eliminar_partido(id):
 
 # ... (El resto de tus rutas de login y registro se quedan igual)
 
-# ==========================================
-# 📊 MODELOS DE LA BASE DE DATOS
-# ==========================================
-
-# Tabla de Usuarios
-class Usuario(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    nombre = db.Column(db.String(50), unique=True, nullable=False)
-    contrasena = db.Column(db.String(50), nullable=False)
-
-# Tabla de Partidos
-class Partido(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    equipo_local = db.Column(db.String(50), nullable=False)
-    equipo_visitante = db.Column(db.String(50), nullable=False)
-    bandera_local = db.Column(db.String(10)) # Código ISO del país (ej: 'mx')
-    bandera_visitante = db.Column(db.String(10))
-
-# Tabla de Apuestas
-class Apuesta(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    usuario_id = db.Column(db.Integer, db.ForeignKey('usuario.id'))
-    partido_id = db.Column(db.Integer, db.ForeignKey('partido.id'))
-    goles_local = db.Column(db.Integer)
-    goles_visitante = db.Column(db.Integer)
-
-# ==========================================
-# 🌍 RUTAS DE LA PÁGINA WEB
-# ==========================================
 
 # Página Principal: Lista de partidos y apuestas
 @app.route('/')
